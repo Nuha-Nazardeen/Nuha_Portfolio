@@ -10,15 +10,18 @@ const categoryIcons: Record<SkillCategory["title"], typeof Braces> = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="container-mono py-24 md:py-32">
+    <section id="skills" className="container-mono py-24 md:py-32 overflow-x-clip">
       <SectionHeading eyebrow="Toolbox" title="Skills & tools" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {skillCategories.map(({ title, items }) => {
+        {skillCategories.map(({ title, items }, index) => {
           const HeaderIcon = categoryIcons[title];
+          const directionClass =
+            index === 0 ? "reveal-left" : index === 1 ? "reveal" : "reveal-right";
           return (
             <div
               key={title}
-              className="reveal group rounded-2xl border border-pink-500/25 bg-card/85 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/60 hover:shadow-[0_10px_30px_-12px_rgba(236,72,153,0.3)]"
+              style={{ transitionDelay: `${index * 110}ms` }}
+              className={`${directionClass} group rounded-2xl border border-pink-500/25 bg-card/85 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/60 hover:shadow-[0_10px_30px_-12px_rgba(236,72,153,0.3)]`}
             >
               <div className="flex items-center gap-2.5 mb-6 pb-3 border-b border-pink-500/20">
                 <HeaderIcon className="h-5 w-5 text-pink-500 dark:text-pink-400" />

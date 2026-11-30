@@ -37,13 +37,13 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="container-mono py-24 md:py-32">
+    <section id="contact" className="container-mono py-24 md:py-32 overflow-x-clip">
       <SectionHeading
         eyebrow="Say hello"
         title="Contact"
         description="Have a project in mind or just want to chat? Drop a message."
       />
-      <form onSubmit={onSubmit} className="reveal grid gap-4 max-w-xl">
+      <form onSubmit={onSubmit} className="reveal-right grid gap-4 max-w-xl" style={{ transitionDelay: "120ms" }}>
         <div className="grid sm:grid-cols-2 gap-4">
           <input
             required

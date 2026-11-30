@@ -3,12 +3,12 @@ import SectionHeading from "./SectionHeading";
 
 export default function About() {
   return (
-    <section id="about" className="container-mono py-24 md:py-32">
+    <section id="about" className="container-mono py-24 md:py-32 overflow-x-clip">
       <SectionHeading eyebrow="Bio" title="About" />
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left: Tall rectangular portrait frame */}
         <div className="md:col-span-5 flex justify-center md:justify-start">
-          <div className="reveal relative w-full max-w-xs sm:max-w-sm">
+          <div className="reveal-left relative w-full max-w-xs sm:max-w-sm">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-2 -translate-x-2 translate-y-2 rounded-2xl border border-pink-500/40"
@@ -27,13 +27,13 @@ export default function About() {
         </div>
 
         {/* Right: Bio & details */}
-        <div className="md:col-span-7 space-y-8">
-          <div className="reveal space-y-5 text-muted-foreground leading-relaxed">
+        <div className="md:col-span-7 reveal-right space-y-8" style={{ transitionDelay: "120ms" }}>
+          <div className="space-y-5 text-muted-foreground leading-relaxed">
             {about.paragraphs.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </div>
-          <dl className="reveal grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-pink-500/20 text-sm">
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-pink-500/20 text-sm">
             <div>
               <dt className="text-muted-foreground">Location</dt>
               <dd className="font-medium mt-0.5">{site.location}</dd>

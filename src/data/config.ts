@@ -25,6 +25,7 @@ import {
   techoraImage,
   agrigrowthrateImage,
   liveonImage,
+  cvPdf,
 } from "@/assets";
 
 /* =========================================
@@ -37,7 +38,7 @@ export const site = {
   bio: "Computer Science and Technology undergraduate at Uva Wellassa University, passionate about building responsive web applications and practical software solutions using modern web technologies.",
   email: "nuhanazardeen1234@gmail.com",
   location: "Sri Lanka",
-  cvUrl: "/cv.pdf",
+  cvUrl: cvPdf,
   avatar: profileImage,
   // Add your Formspree endpoint after creating a Formspree form.
   formspreeEndpoint: "",
@@ -94,7 +95,7 @@ export const projects: Project[] = [
       "Mongoose",
     ],
     image: techoraImage,
-    demo: "",
+    demo: "https://it-path-theta.vercel.app/",
     github: "https://github.com/Nuha-Nazardeen/IT_Path",
   },
   {
@@ -106,7 +107,7 @@ export const projects: Project[] = [
       "Multi-Role Smart Agriculture & Admin Dashboard",
       "Real-Time Updates with Socket.IO & Recharts",
       "Stripe Payments & Google OAuth Authentication",
-      "AWS S3 Media Storage & AI Workflows",
+      "AWS Cloud Infrastructure (S3 & DynamoDB) & AI Workflows",
     ],
     tags: [
       "Next.js",
@@ -116,10 +117,11 @@ export const projects: Project[] = [
       "Framer Motion",
       "Node.js",
       "Express.js",
-      "MongoDB",
       "Socket.IO",
       "Stripe",
+      "AWS Cloud",
       "AWS S3",
+      "DynamoDB",
     ],
     image: agrigrowthrateImage,
     demo: "",

@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 
 /**
- * Adds `.is-visible` to any element with `.reveal` once it enters the viewport.
- * Mount once at the app root.
+ * Adds `.is-visible` to any element with `.reveal`, `.reveal-left`, or `.reveal-right`
+ * once it enters the viewport. Mount once at the app root.
  */
 export function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".reveal");
+    const els = document.querySelectorAll<HTMLElement>(
+      ".reveal, .reveal-left, .reveal-right",
+    );
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;

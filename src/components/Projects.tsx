@@ -28,7 +28,7 @@ export default function Projects() {
   }, [selected]);
 
   return (
-    <section id="projects" className="container-mono py-24 md:py-32">
+    <section id="projects" className="container-mono py-24 md:py-32 overflow-x-clip">
       <SectionHeading
         eyebrow="Selected work"
         title="Projects"
@@ -40,6 +40,7 @@ export default function Projects() {
             key={p.title}
             role="button"
             tabIndex={0}
+            style={{ transitionDelay: `${(index % 3) * 110}ms` }}
             onClick={() => setSelected({ project: p, index })}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -47,7 +48,7 @@ export default function Projects() {
                 setSelected({ project: p, index });
               }
             }}
-            className="reveal group cursor-pointer flex flex-col rounded-xl border border-pink-500/20 bg-card/90 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/55 hover:shadow-[0_12px_30px_-12px_rgba(236,72,153,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+            className={`${index % 2 === 0 ? "reveal-left" : "reveal-right"} group cursor-pointer flex flex-col rounded-xl border border-pink-500/20 bg-card/90 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-pink-500/55 hover:shadow-[0_12px_30px_-12px_rgba(236,72,153,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500`}
           >
             <div className="aspect-[16/10] overflow-hidden bg-muted relative">
               <img

@@ -1,26 +1,102 @@
+import { useEffect, useState } from "react";
 import { ArrowDownToLine, Mail } from "lucide-react";
 import { site } from "@/data/config";
 
+const STATUS_TEXT = "Available for work";
+const NAME_TEXT = site.name;
+const ROLE_TEXT = `${site.role.trim()}.`;
+
 export default function Hero() {
+  const [statusCount, setStatusCount] = useState(0);
+  const [nameCount, setNameCount] = useState(0);
+  const [roleCount, setRoleCount] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setStatusCount(STATUS_TEXT.length);
+      setNameCount(NAME_TEXT.length);
+      setRoleCount(ROLE_TEXT.length);
+      return;
+    }
+
+    let phase: "status" | "name" | "role" | "done" = "status";
+    let s = 0;
+    let n = 0;
+    let r = 0;
+
+    const timer = window.setInterval(() => {
+      if (phase === "status") {
+        s += 1;
+        setStatusCount(s);
+        if (s >= STATUS_TEXT.length) phase = "name";
+      } else if (phase === "name") {
+        n += 1;
+        setNameCount(n);
+        if (n >= NAME_TEXT.length) phase = "role";
+      } else if (phase === "role") {
+        r += 1;
+        setRoleCount(r);
+        if (r >= ROLE_TEXT.length) {
+          phase = "done";
+          window.clearInterval(timer);
+        }
+      }
+    }, 45);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const typingStatus = statusCount < STATUS_TEXT.length;
+  const typingName = !typingStatus && nameCount < NAME_TEXT.length;
+
   return (
-    <section id="top" className="container-mono pt-20 pb-24 md:pt-32 md:pb-36">
+    <section id="top" className="container-mono pt-20 pb-24 md:pt-32 md:pb-36 overflow-x-clip">
       <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
         {/* Left: Intro & Actions */}
-        <div className="lg:col-span-7">
-          <p className="reveal text-sm text-muted-foreground mb-6 flex items-center gap-2">
+        <div className="lg:col-span-7 reveal-left">
+          <p className="text-sm text-muted-foreground mb-6 flex items-center gap-2 min-h-[1.25rem]">
             <span className="inline-block h-2 w-2 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 animate-pulse" />
-            Available for work
+            <span>
+              {STATUS_TEXT.slice(0, statusCount)}
+              {typingStatus && (
+                <span aria-hidden="true" className="ml-0.5 text-pink-500 animate-blink-cursor">
+                  /
+                </span>
+              )}
+            </span>
           </p>
-          <h1 className="reveal text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-semibold leading-[1.05] mb-6">
-            {site.name}
+          <h1
+            aria-label={`${NAME_TEXT} ${ROLE_TEXT}`}
+            className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-semibold leading-[1.05] mb-6 min-h-[2.2em]"
+          >
+            <span className="block">
+              {NAME_TEXT.slice(0, nameCount)}
+              {typingName && (
+                <span aria-hidden="true" className="ml-1 text-pink-500 font-normal animate-blink-cursor">
+                  /
+                </span>
+              )}
+            </span>
             <span className="block text-muted-foreground font-normal">
-              {site.role}.
+              {ROLE_TEXT.slice(0, roleCount)}
+              {!typingStatus && !typingName && (
+                <span
+                  aria-hidden="true"
+                  className="ml-1 bg-gradient-to-r from-pink-500 to-fuchsia-500 bg-clip-text text-transparent font-light animate-blink-cursor"
+                >
+                  /
+                </span>
+              )}
             </span>
           </h1>
-          <p className="reveal max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed mb-10">
+          <p className="max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed mb-10">
             {site.bio}
           </p>
-          <div className="reveal flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <a
               href="#contact"
               className="inline-flex items-center gap-2 h-11 px-5 rounded-md bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-500 text-white text-sm font-medium shadow-md shadow-pink-500/20 hover:opacity-90 transition-opacity"
@@ -30,7 +106,8 @@ export default function Hero() {
             </a>
             <a
               href={site.cvUrl}
-              download
+              target="_blank"
+              rel="noreferrer noopener"
               className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-pink-500/40 text-sm font-medium hover:bg-pink-500/10 transition-colors"
             >
               <ArrowDownToLine className="h-4 w-4" />
@@ -39,16 +116,16 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: Round Portrait Frame with Pink Gradient Outlines & Geometric Lines */}
+        {/* Right: Round Portrait Frame with Pink Gradient Outlines */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="reveal relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
+          <div className="reveal-right animate-float-slow relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
             {/* Soft ambient pink glow behind frame */}
             <div
               aria-hidden="true"
               className="absolute inset-4 rounded-full bg-gradient-to-tr from-pink-500/30 via-rose-400/20 to-fuchsia-500/30 blur-2xl"
             />
 
-            {/* Offset outer round pink-gradient outline frame (inspired by reference layered outline) */}
+            {/* Offset outer round pink-gradient outline frame */}
             <svg
               aria-hidden="true"
               viewBox="0 0 320 320"
