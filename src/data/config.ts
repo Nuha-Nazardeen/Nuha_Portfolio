@@ -25,6 +25,7 @@ import {
   techoraImage,
   agrigrowthrateImage,
   liveonImage,
+  resolveXImage,
   cvPdf,
 } from "@/assets";
 
@@ -171,7 +172,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Spring Security",
     ],
-    image: "/placeholder.svg",
+    image: resolveXImage,
     status: "In Progress",
     github: "",
   },
