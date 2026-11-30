@@ -5,21 +5,23 @@ import Skills from "@/components/Skills";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import PinkGradientBackdrop from "@/components/PinkGradientBackdrop";
 import { useReveal } from "@/hooks/useReveal";
 
 const Index = () => {
   useReveal();
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative min-h-screen flex flex-col">
+      <PinkGradientBackdrop />
       <Navbar />
       <main className="flex-1">
         <Hero />
         <div className="hairline" />
-        <Projects />
+        <About />
         <div className="hairline" />
         <Skills />
         <div className="hairline" />
-        <About />
+        <Projects />
         <div className="hairline" />
         <Contact />
       </main>
